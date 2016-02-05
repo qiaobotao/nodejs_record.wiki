@@ -16,10 +16,10 @@ Ubuntu 14.04（14年4月份版本）
 
 2. 启动 $sudo /etc/init.d/nginx start （针对在线安装后，启动方式）
 3. 修改端口
-   修改nginx的配置文件nginx.conf，将一下这一行
-
-       listen 80;
-
-    修改为
-
-       listen 8080;
+   /etc/nginx/sites-available/default
+   然后按以下两处修改（为了不和 Apache 冲突）：
+  server { 
+  #修改这里 我将 80 改为 88 
+ listen 88 default_server; 
+  #还有这里 同样改为你想要的监听端口 
+ listen [::]:88 default_server ipv6only=on; 
